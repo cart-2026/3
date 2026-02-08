@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>کارت دعوت عروسی</title>
+  <meta name="description" content="کارت دعوت آنلاین عروسی با موسیقی، تصاویر و نقشه" />
+  <style>
+    :root{
+      --bg1:#0b0b10;
+      --bg2:#141421;
+      --card:rgba(255,255,255,.08);
+      --text:#f7f4ff;
+      --muted:rgba(247,244,255,.72);
+      --gold:#d9b469;
+      --rose:#e6a7b8;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 22px;
+      --radius2: 16px;
+      --border: 1px solid rgba(255,255,255,.14);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(1200px 700px at 80% 10%, rgba(217,180,105,.18), transparent 60%),
+        radial-gradient(900px 500px at 15% 25%, rgba(230,167,184,.16), transparent 55%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    a{color:inherit}
+    .wrap{max-width:1040px;margin:0 auto;padding:24px 18px 80px}
+    .topbar{
+      display:flex;gap:14px;align-items:center;justify-content:space-between;
+      padding:14px 16px;border:var(--border);border-radius:999px;
+      background:rgba(255,255,255,.05);backdrop-filter: blur(10px);
+      position:sticky;top:14px;z-index:50;
+    }
+    .brand{display:flex;gap:10px;align-items:center;min-width:0;}
+    .logo{
+      width:40px;height:40px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, var(--rose), var(--gold));
+      box-shadow: 0 10px 25px rgba(217,180,105,.25);
+      flex:0 0 auto;
+    }
+    .brand h1{margin:0;font-size:14px;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .brand span{display:block;font-size:12px;color:var(--muted)}
+    .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    .btn{
+      border:var(--border);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      display:inline-flex;gap:8px;align-items:center;
+      transition:.2s transform,.2s background;
+      user-select:none;
+      text-decoration:none;
+    }
+    .btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.09)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(217,180,105,.25), rgba(230,167,184,.22));
+      border: 1px solid rgba(217,180,105,.35);
+    }
+    .btn small{opacity:.85}
+
+    .hero{
+      margin-top:18px;
+      border-radius:var(--radius);
+      border:var(--border);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      background: rgba(255,255,255,.04);
+      position:relative;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;inset:0;
+      background: linear-gradient(180deg, rgba(0,0,0,.1), rgba(0,0,0,.75));
+      pointer-events:none;
+    }
+    .hero img{
+      width:100%;
+      height:min(64vh,560px);
+      object-fit:cover;
+      display:block;
+      filter:saturate(1.05) contrast(1.02);
+      transform:scale(1.02);
+    }
+    .heroContent{
+      position:absolute;inset:auto 0 0 0;
+      padding:28px 22px 22px;
+      z-index:2;
+    }
+    .names{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;}
+    .names h2{
+      margin:0;
+      font-size:clamp(28px, 4vw, 46px);
+      line-height:1.15;
+      letter-spacing:.2px;
+    }
+    .names .and{
+      font-size:clamp(18px, 2.3vw, 28px);
+      color:var(--gold);
+      opacity:.95;
+      margin:0 6px;
+    }
+    .subtitle{
+      margin:8px 0 0;
+      color:rgba(255,255,255,.86);
+      font-size:14px;
+      line-height:1.8;
+      max-width:60ch;
+    }
+    .chips{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;}
+    .chip{
+      padding:9px 12px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(255,255,255,.08);
+      color:rgba(255,255,255,.9);
+      font-size:13px;
+      display:inline-flex;gap:8px;align-items:center;
+    }
+
+    .grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:14px;
+    }
+    @media (max-width: 900px){ .grid{grid-template-columns:1fr} }
+
+    .card{
+      background:var(--card);
+      border:var(--border);
+      border-radius:var(--radius);
+      box-shadow: 0 12px 40px rgba(0,0,0,.32);
+      padding:18px;
+      backdrop-filter: blur(10px);
+    }
+    .card h3{margin:0 0 10px;font-size:16px;letter-spacing:.2px}
+    .muted{color:var(--muted);font-size:13.5px;line-height:1.9}
+
+    .kv{display:grid;gap:10px;}
+    .row{
+      display:flex;gap:12px;align-items:flex-start;
+      padding:12px 12px;border-radius:var(--radius2);
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .icon{
+      width:36px;height:36px;border-radius:12px;
+      background: linear-gradient(135deg, rgba(217,180,105,.26), rgba(230,167,184,.22));
+      border:1px solid rgba(217,180,105,.25);
+      display:grid;place-items:center;flex:0 0 auto;
+    }
+    .row b{display:block;font-size:13px;margin-bottom:2px}
+    .row span{display:block;color:var(--muted);font-size:13px;line-height:1.7}
+
+    .mapBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .count{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .pill{
+      min-width:92px;
+      padding:12px 12px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.07);
+      text-align:center;
+    }
+    .pill .n{font-size:22px;font-weight:700;color:rgba(255,255,255,.95)}
+    .pill .l{font-size:12px;color:var(--muted);margin-top:2px}
+
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+      margin-top:12px;
+    }
+    @media (max-width: 700px){ .gallery{grid-template-columns: repeat(2,1fr)} }
+    .ph{
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.05);
+      position:relative;
+      cursor:pointer;
+      transition:.18s transform;
+    }
+    .ph:hover{transform:translateY(-2px)}
+    .ph img{width:100%;height:140px;object-fit:cover;display:block;filter:saturate(1.05)}
+    .ph::after{
+      content:"";
+      position:absolute;inset:0;
+      background: radial-gradient(400px 120px at 50% 110%, rgba(0,0,0,.65), transparent 70%);
+      pointer-events:none;
+    }
+
+    .toast{
+      position:fixed;left:18px;bottom:18px;
+      background:rgba(20,20,30,.78);
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:16px;
+      padding:12px 14px;
+      color:rgba(255,255,255,.92);
+      box-shadow:var(--shadow);
+      opacity:0;
+      transform:translateY(10px);
+      transition:.25s;
+      z-index:99;
+      pointer-events:none;
+      max-width:min(520px, calc(100vw - 36px));
+    }
+    .toast.show{opacity:1;transform:translateY(0)}
+
+    .modal{
+      position:fixed;inset:0;
+      background:rgba(0,0,0,.72);
+      display:none;
+      align-items:center;justify-content:center;
+      padding:16px;
+      z-index:120;
+    }
+    .modal.show{display:flex}
+    .modalBox{
+      max-width:980px;width:100%;
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(10,10,16,.7);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .modalBox img{width:100%;height:min(78vh,640px);object-fit:contain;display:block;background:rgba(0,0,0,.25)}
+    .close{
+      position:absolute;top:12px;left:12px;
+      padding:10px 12px;border-radius:999px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.16);
+      cursor:pointer;
+      user-select:none;
+      backdrop-filter: blur(10px);
+    }
+    footer{
+      margin-top:18px;
+      color:rgba(247,244,255,.65);
+      font-size:12px;
+      text-align:center;
+      padding:10px 0 0;
+    }
+    .heart{display:inline-block;transform:translateY(1px);color:var(--rose);}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>کارت دعوت آنلاین</h1>
+          <span id="dateLabel">به همراه موسیقی و گالری تصاویر</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="musicBtn" type="button" aria-label="پخش موسیقی">
+          🎵 <small id="musicText">پخش موسیقی</small>
+        </button>
+        <a class="btn primary" href="#map">🗺️ <small>نقشه</small></a>
+      </div>
+    </div>
+
+    <section class="hero" aria-label="دعوتنامه">
+      <img src="6.jpg" alt="عکس عروس و داماد" />
+      <div class="heroContent">
+        <div class="names">
+          <h2 id="brideName">[نام عروس]</h2>
+          <div class="and">و</div>
+          <h2 id="groomName">[نام داماد]</h2>
+        </div>
+        <p class="subtitle" id="heroText">
+          با کمال افتخار از شما دعوت می‌کنیم در جشن پیوند ما حضور گرم‌تان را هدیه کنید.
+        </p>
+        <div class="chips">
+          <div class="chip">📅 <span id="weddingDateText">جمعه، ۲۰ اردیبهشت ۱۴۰۵</span></div>
+          <div class="chip">🕰️ <span id="weddingTimeText">ساعت ۱۹:۳۰</span></div>
+          <div class="chip">📍 <span id="venueText">[نام تالار / باغ]</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>جزئیات مراسم</h3>
+        <div class="kv">
+          <div class="row" id="map">
+            <div class="icon" aria-hidden="true">📍</div>
+            <div style="width:100%">
+              <b>مکان</b>
+              <span id="venueFull">[آدرس کامل تالار/باغ]</span>
+
+              <div class="mapBtns">
+                <a class="btn primary" id="gmapLink" target="_blank" rel="noopener">Google Maps</a>
+                <a class="btn" id="neshanLink" target="_blank" rel="noopener">نشان</a>
+                <a class="btn" id="baladLink" target="_blank" rel="noopener">بلد</a>
+              </div>
+
+              <span class="muted" style="display:block;margin-top:8px">
+                اگر اپ نصب باشد، معمولاً مستقیم همان اپ باز می‌شود.
+              </span>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="icon" aria-hidden="true">🕯️</div>
+            <div>
+              <b>برنامه</b>
+              <span id="programText">پذیرایی • موسیقی • عکس یادگاری • شام</span>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="icon" aria-hidden="true">👗</div>
+            <div>
+              <b>پوشش پیشنهادی</b>
+              <span id="dressCodeText">لباس رسمی / نیمه‌رسمی</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:14px">شمارش معکوس تا جشن</h3>
+        <div class="count" aria-live="polite">
+          <div class="pill"><div class="n" id="d">—</div><div class="l">روز</div></div>
+          <div class="pill"><div class="n" id="h">—</div><div class="l">ساعت</div></div>
+          <div class="pill"><div class="n" id="m">—</div><div class="l">دقیقه</div></div>
+          <div class="pill"><div class="n" id="s">—</div><div class="l">ثانیه</div></div>
+        </div>
+        <p class="muted" style="margin:10px 0 0">
+          برای پخش موسیقی، روی دکمه 🎵 بالا بزنید (محدودیت موبایل‌ها برای پخش خودکار).
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>گالری تصاویر</h3>
+        <p class="muted">روی عکس‌ها بزنید تا بزرگ‌نمایی شوند.</p>
+
+        <div class="gallery" id="gallery">
+          <div class="ph"><img src="1.jpg" alt="گالری ۱"></div>
+          <div class="ph"><img src="2.jpg" alt="گالری ۲"></div>
+          <div class="ph"><img src="3.jpg" alt="گالری ۳"></div>
+          <div class="ph"><img src="4.jpg" alt="گالری ۴"></div>
+          <div class="ph"><img src="5.jpg" alt="گالری ۵"></div>
+          <div class="ph"><img src="6.jpg" alt="گالری ۶"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      ساخته شده با <span class="heart">♥</span> برای یک شب به‌یادماندنی
+    </footer>
+  </div>
+
+  <audio id="bgMusic" src="ahmadvand.mp3" preload="auto"></audio>
+  <div class="toast" id="toast"></div>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modalBox" role="dialog" aria-label="نمایش تصویر">
+      <div class="close" id="closeModal">✕ بستن</div>
+      <img id="modalImg" src="" alt="تصویر بزرگ" />
+    </div>
+  </div>
+
+<script>
+  // ======= تنظیمات سریع (اینجا فقط تغییر بده) =======
+  const CONFIG = {
+    brideName: "نسترن",
+    groomName: "آرمان",
+    // تاریخ/زمان مراسم (میلادی) — برای شمارش معکوس
+    weddingISO: "2026-05-09T19:30:00+03:30",
+    weddingDateText: "شنبه، ۱۹ اردیبهشت ۱۴۰۵",
+    weddingTimeText: "ساعت ۱۹:۳۰",
+    venueShort: "باغ عمارت آفتاب",
+    venueFull: "تهران، ... (آدرس کامل را اینجا وارد کنید)",
+    programText: "پذیرایی • موسیقی • عکس یادگاری • شام",
+    dressCodeText: "لباس رسمی / نیمه‌رسمی",
+
+    // مختصات دقیق لوکیشن (بهترین حالت)
+    lat: 35.6892,
+    lng: 51.3890,
+
+    // اگر خواستی به جای مختصات، سرچ متنی بدی:
+    // query: "باغ عمارت آفتاب تهران"
+  };
+
+  const $ = (s) => document.querySelector(s);
+  const toast = (msg) => {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2600);
+  };
+
+  // Inject config
+  $("#brideName").textContent = CONFIG.brideName;
+  $("#groomName").textContent = CONFIG.groomName;
+  $("#weddingDateText").textContent = CONFIG.weddingDateText;
+  $("#weddingTimeText").textContent = CONFIG.weddingTimeText;
+  $("#venueText").textContent = CONFIG.venueShort;
+  $("#venueFull").textContent = CONFIG.venueFull;
+  $("#programText").textContent = CONFIG.programText;
+  $("#dressCodeText").textContent = CONFIG.dressCodeText;
+
+  // ======= Map links: Google / Neshan / Balad =======
+  function buildMapLinks(){
+    const hasLatLng = typeof CONFIG.lat === "number" && typeof CONFIG.lng === "number";
+    const q = CONFIG.query ? encodeURIComponent(CONFIG.query) : "";
+    const lat = CONFIG.lat, lng = CONFIG.lng;
+
+    // Google Maps
+    const gmap = hasLatLng
+      ? `https://www.google.com/maps?q=${lat},${lng}`
+      : `https://www.google.com/maps/search/?api=1&query=${q}`;
+
+    // Neshan (وب)
+    const neshan = hasLatLng
+      ? `https://neshan.org/maps?destination=${lat},${lng}`
+      : `https://neshan.org/maps?query=${q}`;
+
+    // Balad (وب)
+    const balad = hasLatLng
+      ? `https://balad.ir/location?latitude=${lat}&longitude=${lng}`
+      : `https://balad.ir/search?q=${q}`;
+
+    $("#gmapLink").href = gmap;
+    $("#neshanLink").href = neshan;
+    $("#baladLink").href = balad;
+  }
+  buildMapLinks();
+
+  // ======= Countdown =======
+  const target = new Date(CONFIG.weddingISO).getTime();
+  const pad = (n) => String(n).padStart(2,"0");
+
+  function tick(){
+    const now = Date.now();
+    let diff = Math.max(0, target - now);
+
+    const days = Math.floor(diff / (1000*60*60*24));
+    diff -= days * (1000*60*60*24);
+    const hrs = Math.floor(diff / (1000*60*60));
+    diff -= hrs * (1000*60*60);
+    const mins = Math.floor(diff / (1000*60));
+    diff -= mins * (1000*60);
+    const secs = Math.floor(diff / 1000);
+
+    $("#d").textContent = days;
+    $("#h").textContent = pad(hrs);
+    $("#m").textContent = pad(mins);
+    $("#s").textContent = pad(secs);
+
+    $("#dateLabel").textContent =
+      (days === 0 && hrs === 0 && mins === 0 && secs === 0)
+      ? "امشب شبِ قشنگ ماست ✨"
+      : "تا جشنِ ما باقی مانده...";
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // ======= Music control =======
+  const music = $("#bgMusic");
+  const btn = $("#musicBtn");
+  const text = $("#musicText");
+  let isPlaying = false;
+
+  async function toggleMusic(){
+    try{
+      if(!isPlaying){
+        await music.play();
+        isPlaying = true;
+        text.textContent = "توقف موسیقی";
+        toast("موسیقی پخش شد 🎶");
+      }else{
+        music.pause();
+        isPlaying = false;
+        text.textContent = "پخش موسیقی";
+        toast("موسیقی متوقف شد");
+      }
+    }catch(e){
+      toast("برای پخش موسیقی یک‌بار روی صفحه بزنید یا دوباره امتحان کنید.");
+    }
+  }
+  btn.addEventListener("click", toggleMusic);
+
+  // ======= Gallery modal =======
+  const modal = $("#modal");
+  const modalImg = $("#modalImg");
+  $("#gallery").addEventListener("click", (e) => {
+    const img = e.target.closest("img");
+    if(!img) return;
+    modalImg.src = img.src;
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden", "false");
+  });
+  function closeModal(){
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden", "true");
+    modalImg.src = "";
+  }
+  $("#closeModal").addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => { if(e.target === modal) closeModal(); });
+  window.addEventListener("keydown", (e) => { if(e.key === "Escape") closeModal(); });
+</script>
+</body>
+</html>
